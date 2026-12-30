@@ -45,3 +45,9 @@ A cooking QoL mod for **My Dystopian Robot Girlfriend 0.97.12** (PC, MelonLoader
 - My Dystopian Robot Girlfriend 0.97.12
 - MelonLoader 0.7.3
 - ASCII-only game path
+
+## Build from source
+
+1. Put the reference DLLs listed in `libs/PUT_DLLS_HERE.md` into `libs/`
+2. Build: `dotnet build -c Release JunCook.csproj`
+3. Copy `bin/Release/JunCook.dll` to `<GameDir>\Mods\`
