@@ -115,7 +115,7 @@ namespace JunCook
         private static int _skillAuto = -1;
         private static string _weightsPath;
         private static string _uiPath;
-        private static bool _uiEn;
+        private static bool _uiEn = true;
         private static int _fontSize = 14;
         private static readonly int[] FontSizes = { 12, 14, 16, 18, 20 };
         private static readonly string[] TierNamesEn = { "Worst", "Normal", "Good", "Perfect" };
@@ -555,7 +555,7 @@ namespace JunCook
             {
                 _uiPath = Path.Combine(MelonLoader.Utils.MelonEnvironment.GameRootDirectory, "juncook_ui.txt");
                 if (File.Exists(_uiPath)) return;
-                File.WriteAllText(_uiPath, "# lang = zh | en\nlang=zh\nfont_size=14\n", new System.Text.UTF8Encoding(true));
+                File.WriteAllText(_uiPath, "# lang = zh | en\nlang=en\nfont_size=14\n", new System.Text.UTF8Encoding(true));
             }
             catch (Exception e) { Warn("ui create err: " + e.Message); }
         }
@@ -602,6 +602,7 @@ namespace JunCook
                 if (_templates.TryGetValue(key, out v) && !string.IsNullOrEmpty(v))
                 {
                     if (_uiEn && v == defZh) return defEn;
+                    if (!_uiEn && v == defEn) return defZh;
                     return v;
                 }
             }
@@ -705,13 +706,13 @@ namespace JunCook
                 var sb = new System.Text.StringBuilder();
                 sb.AppendLine("# JunCook popup lines. Use \\n for newline.");
                 sb.AppendLine("# placeholders: {dish} {tier} {quality} {minutes}");
-                sb.AppendLine("manual_success=" + DefaultManual.Replace("\n", "\\n"));
-                sb.AppendLine("auto_success_fish=" + DefaultAutoOk.Replace("\n", "\\n"));
-                sb.AppendLine("auto_success_alone=" + DefaultAutoOk.Replace("\n", "\\n"));
-                sb.AppendLine("auto_success_aftersex=" + DefaultAutoOkSex.Replace("\n", "\\n"));
-                sb.AppendLine("auto_fail_fish=" + DefaultAutoFail.Replace("\n", "\\n"));
-                sb.AppendLine("auto_fail_alone=" + DefaultAutoFail.Replace("\n", "\\n"));
-                sb.AppendLine("auto_fail_aftersex=" + DefaultAutoFailSex.Replace("\n", "\\n"));
+                sb.AppendLine("manual_success=" + DefaultManualEn.Replace("\n", "\\n"));
+                sb.AppendLine("auto_success_fish=" + DefaultAutoOkEn.Replace("\n", "\\n"));
+                sb.AppendLine("auto_success_alone=" + DefaultAutoOkEn.Replace("\n", "\\n"));
+                sb.AppendLine("auto_success_aftersex=" + DefaultAutoOkSexEn.Replace("\n", "\\n"));
+                sb.AppendLine("auto_fail_fish=" + DefaultAutoFailEn.Replace("\n", "\\n"));
+                sb.AppendLine("auto_fail_alone=" + DefaultAutoFailEn.Replace("\n", "\\n"));
+                sb.AppendLine("auto_fail_aftersex=" + DefaultAutoFailSexEn.Replace("\n", "\\n"));
                 File.WriteAllText(_linesPath, sb.ToString(), new System.Text.UTF8Encoding(true));
                 Log("lines config created: " + _linesPath);
             }
